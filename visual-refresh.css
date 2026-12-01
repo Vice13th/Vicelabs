@@ -38,3 +38,39 @@ body{background:radial-gradient(ellipse at 82% 8%,rgba(119,76,96,.09),transparen
 @media(max-width:560px){.wrap{padding:16px 18px 42px}.nav{margin-inline:-18px;padding:12px 18px 14px}.nav-links{gap:12px}.nav-links a:last-child{display:none}.hero{padding:72px 0 54px}.hero>h1{font-size:clamp(46px,11.7vw,66px);line-height:.94;letter-spacing:-.078em}.hero>p{font-size:15px;line-height:1.85}.hero>.signal{font-size:8px;letter-spacing:.075em}.hero>.orbit{width:min(82vw,310px);margin-top:30px}.orbit-caption{top:38px;left:34px;font-size:7px}.orbit-status{right:27px;bottom:29px;font-size:7px}.metric{padding:19px 13px}.metric strong{font-size:29px}.metric span{font-size:8px;letter-spacing:.07em}.section{padding:64px 0}.sectionhead{margin-bottom:26px}.sectionhead p{font-size:12.5px}.projects{gap:11px}.project{padding:23px 21px}.project.featured .name{font-size:31px}.project.featured .desc{font-size:13px}.project.quanta .terminal{font-size:8px}.row{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:14px}.tag{max-width:100%;justify-self:start;text-align:left}.release-panel{padding:13px}.principle{min-height:0;padding:24px}.principle:before{left:24px}.manifesto{padding:78px 0 50px 18px}.manifesto .big{font-size:clamp(39px,10vw,56px);line-height:1.02}}
 @media(max-width:360px){.hero>h1{font-size:43px}.nav-links{gap:8px}.nav-links a{font-size:7px}.brand{font-size:9px;letter-spacing:.16em}}
 @media(prefers-reduced-motion:reduce){.project,.project:before,.project:after,.action,.release-link,.orbit{transition:none!important}}
+/* Rendering contract: transitions and animations are limited to compositor-friendly properties. */
+*,*::before,*::after{transition-property:transform,opacity!important}
+.project{transition:transform .18s var(--ease)!important}
+.project:hover{box-shadow:none}
+.project.private:hover{transform:none;box-shadow:none}
+.release-link:hover,.action:hover{transform:translateY(-2px)}
+a:focus-visible{outline:2px solid var(--brand-bright);outline-offset:3px}
+.network .node,.network .pulse{
+  transform-box:fill-box;
+  transform-origin:center;
+  animation:signal-breathe 3.6s ease-in-out infinite;
+}
+.network .node.anchor{animation-delay:-1.8s}
+.network .pulse:nth-child(odd){animation-delay:-1.2s}
+@keyframes signal-breathe{
+  0%,100%{opacity:.56;transform:scale(.88)}
+  50%{opacity:1;transform:scale(1.14)}
+}
+/* QUANTA uses a warm instrument accent rather than a violet gradient. */
+.project.quanta{
+  border-left-color:#8e7049;
+  background:radial-gradient(ellipse at 100% 0%,rgba(211,163,99,.09),transparent 48%),linear-gradient(145deg,#11100d,#08090c 76%);
+}
+.project.quanta:before{background:linear-gradient(90deg,transparent,rgba(224,181,119,.78),transparent)}
+.project.quanta:hover{border-color:#6a563c;border-left-color:#d6ad75}
+.project.quanta .num:before{background:#d6ad75;box-shadow:0 0 8px rgba(214,173,117,.3)}
+.project.quanta .tag.amber{color:#f0d7b3;border-color:#5b4933;background:#17120c}
+.project.quanta .terminal{border-top-color:#3a3023}
+.project.quanta .terminal b{color:#e4cfad}
+.project.quanta .release-panel{border-color:#493a27;border-left-color:#b6874e;background:linear-gradient(110deg,#14100b,#090a0c)}
+.project.quanta .release-kicker{color:#d8b27e}
+.project.quanta .release-link.primary{border-color:#8c6a42;color:#f5e6cf;background:linear-gradient(135deg,rgba(201,154,91,.18),rgba(201,154,91,.035))}
+.project.quanta .release-link:hover{border-color:#d4a96b;color:#fff4e3;background:rgba(201,154,91,.1)}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
