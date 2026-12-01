@@ -72,5 +72,11 @@ a:focus-visible{outline:2px solid var(--brand-bright);outline-offset:3px}
 .project.quanta .release-link.primary{border-color:#8c6a42;color:#f5e6cf;background:linear-gradient(135deg,rgba(201,154,91,.18),rgba(201,154,91,.035))}
 .project.quanta .release-link:hover{border-color:#d4a96b;color:#fff4e3;background:rgba(201,154,91,.1)}
 @media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  html{scroll-behavior:auto!important}
+  *,*::before,*::after,
+  .project,.action,.release-link,.nav-links a,.brand-mark,.orbit,
+  .network .node,.network .pulse{
+    transition:none!important;
+    animation:none!important;
+  }
 }
