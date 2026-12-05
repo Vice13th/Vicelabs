@@ -6,7 +6,7 @@ VICE13TH LABS is an independent engineering portfolio spanning sensing, orbital 
 
 - **Live portfolio:** https://vice13th.github.io/Vicelabs/
 - **Horizon Observatory 2 source:** https://github.com/Vice13th/Horizon
-- **Horizon project history:** https://github.com/Vice13th/Horizon/blob/feature/horizon-observatory-source-2026-12-05/docs/PROJECT_HISTORY.md
+- **Horizon project history:** https://github.com/Vice13th/Horizon/blob/docs/project-history-and-readme-2026-12-05/docs/PROJECT_HISTORY.md
 
 ## Project constellation
 
